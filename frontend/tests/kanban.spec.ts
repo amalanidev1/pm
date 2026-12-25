@@ -16,6 +16,20 @@ test("adds a card to a column", async ({ page }) => {
   await expect(firstColumn.getByText("Playwright card")).toBeVisible();
 });
 
+test("renames a column and deletes a card", async ({ page }) => {
+  await page.goto("/");
+  const firstColumn = page.locator('[data-testid^="column-"]').first();
+  const title = firstColumn.getByRole("textbox", { name: "Column title" });
+  await title.fill("Ready");
+  await expect(title).toHaveValue("Ready");
+
+  await firstColumn
+    .getByTestId("card-card-1")
+    .locator('button[aria-label="Delete Align roadmap themes"]')
+    .click();
+  await expect(firstColumn.getByText("Align roadmap themes")).toHaveCount(0);
+});
+
 test("moves a card between columns", async ({ page }) => {
   await page.goto("/");
   const card = page.getByTestId("card-card-1");
