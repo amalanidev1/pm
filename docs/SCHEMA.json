@@ -1,0 +1,50 @@
+{
+  "database": "SQLite",
+  "version": 1,
+  "tables": {
+    "users": {
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "username": "TEXT NOT NULL UNIQUE"
+      }
+    },
+    "boards": {
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "user_id": "INTEGER NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE",
+        "data": "TEXT NOT NULL; JSON object with columns and cards"
+      },
+      "constraints": [
+        "At most one board per user"
+      ]
+    },
+    "chat_messages": {
+      "columns": {
+        "id": "INTEGER PRIMARY KEY",
+        "user_id": "INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE",
+        "role": "TEXT NOT NULL CHECK (role IN ('user', 'assistant'))",
+        "content": "TEXT NOT NULL",
+        "created_at": "TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP"
+      },
+      "indexes": [
+        "chat_messages_user_id_id(user_id, id)"
+      ]
+    }
+  },
+  "board_data": {
+    "columns": [
+      {
+        "id": "string",
+        "title": "string",
+        "cardIds": ["string"]
+      }
+    ],
+    "cards": {
+      "<card_id>": {
+        "id": "string",
+        "title": "string",
+        "details": "string"
+      }
+    }
+  }
+}
